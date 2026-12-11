@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AIPromptManager layered architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="470" rx="16" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">Layers: each one only talks to the one below</text>
+
+  <!-- Entry point -->
+  <rect x="24" y="66" width="150" height="360" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <text x="99" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#7c2d12">src/main.py</text>
+  <text x="99" y="114" text-anchor="middle" font-size="11.5" fill="#1e293b">parses --data-dir</text>
+  <text x="99" y="132" text-anchor="middle" font-size="11.5" fill="#1e293b">creates .apm/ and an</text>
+  <text x="99" y="148" text-anchor="middle" font-size="11.5" fill="#1e293b">empty registry if missing</text>
+  <text x="99" y="172" text-anchor="middle" font-size="11.5" fill="#1e293b">wires every object</text>
+  <text x="99" y="188" text-anchor="middle" font-size="11.5" fill="#1e293b">by hand (constructor</text>
+  <text x="99" y="204" text-anchor="middle" font-size="11.5" fill="#1e293b">injection, no container)</text>
+  <text x="99" y="228" text-anchor="middle" font-size="11.5" fill="#1e293b">sets up structlog</text>
+  <text x="99" y="244" text-anchor="middle" font-size="11.5" fill="#1e293b">(Seq if SEQ_URL is set)</text>
+
+  <!-- UI -->
+  <rect x="200" y="66" width="560" height="78" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="216" y="90" font-size="14" font-weight="600" fill="#1e3a8a">UI · src/ui/</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e293b">
+    <text x="216" y="114">MainWindow → RegistryPanel · ConfigPanel · BuildPanel</text>
+    <text x="216" y="132">dialogs/: QuickView, Rename, Move, Compare, Settings, Sync</text>
+  </g>
+
+  <!-- Services -->
+  <rect x="200" y="164" width="560" height="78" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="216" y="188" font-size="14" font-weight="600" fill="#4c1d95">Services · src/services/</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e293b">
+    <text x="216" y="212">RegistryService   AgentBuilder</text>
+    <text x="216" y="230">NamingService     SettingsService</text>
+  </g>
+  <text x="530" y="212" font-size="11.5" fill="#334155">scan, metadata, archive, move</text>
+  <text x="530" y="230" font-size="11.5" fill="#334155">sync tasks, naming rules</text>
+
+  <!-- Repositories -->
+  <rect x="200" y="262" width="560" height="62" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="216" y="286" font-size="14" font-weight="600" fill="#14532d">Repositories · src/repositories/</text>
+  <text x="216" y="308" font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e293b">JsonRepository ← RegistryRepository · ConventionsRepository</text>
+
+  <!-- Models -->
+  <rect x="200" y="344" width="560" height="82" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="216" y="368" font-size="14" font-weight="600" fill="#0f172a">Models · src/models/ (dataclasses and enums, used by every layer)</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1e293b">
+    <text x="216" y="392">Skill · SkillStatus · RegistrySchema · AgentConfig</text>
+    <text x="216" y="410">ConventionsSchema · SyncStatus · SyncTask · service results</text>
+  </g>
+
+  <!-- Files -->
+  <rect x="786" y="164" width="150" height="160" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="861" y="188" text-anchor="middle" font-size="14" font-weight="600" fill="#1e3a8a">Data dir</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#1e293b">
+    <text x="800" y="212">.apm/</text>
+    <text x="812" y="229">registry.json</text>
+    <text x="812" y="246">conventions.json</text>
+    <text x="812" y="263">settings.json</text>
+    <text x="800" y="288">prompts/*.md</text>
+    <text x="800" y="308">.archive/</text>
+  </g>
+
+  <!-- Arrows -->
+  <path d="M480,144 L480,162" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M480,242 L480,260" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M760,293 L784,293" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M760,203 L784,203" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="872" y="346" text-anchor="middle" font-size="11" fill="#475569">services move and copy</text>
+  <text x="872" y="360" text-anchor="middle" font-size="11" fill="#475569">prompt files directly</text>
+  <path d="M174,105 L198,105" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

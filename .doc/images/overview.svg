@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AIPromptManager overview: catalog, select, build</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">Catalog → Select → Build</text>
+
+  <!-- Data repository -->
+  <rect x="24" y="66" width="250" height="300" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="149" y="92" text-anchor="middle" font-size="15" font-weight="600" fill="#1e3a8a">Prompt library</text>
+  <text x="149" y="110" text-anchor="middle" font-size="12" fill="#1e40af">data repo, chosen with --data-dir</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12.5" fill="#1e293b">
+    <text x="42" y="144">prompts/</text>
+    <text x="58" y="164">GUIDE-1-0-Getting-Started.md</text>
+    <text x="58" y="184">PROMPT-1-0-Code-Review.md</text>
+    <text x="58" y="204">SPACE-1-0-Web-Development.md</text>
+    <text x="42" y="236">.apm/</text>
+    <text x="58" y="256">registry.json</text>
+    <text x="58" y="276">conventions.json</text>
+    <text x="58" y="296">settings.json</text>
+    <text x="42" y="328">.archive/</text>
+  </g>
+  <text x="149" y="354" text-anchor="middle" font-size="11.5" fill="#475569">archived skills keep their folder structure</text>
+
+  <!-- Application -->
+  <rect x="345" y="66" width="270" height="300" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="480" y="92" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">AIPromptManager</text>
+  <text x="480" y="110" text-anchor="middle" font-size="12" fill="#475569">Tkinter desktop app, three tabs</text>
+
+  <rect x="365" y="126" width="230" height="66" rx="10" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="380" y="150" font-size="14" font-weight="600" fill="#1e3a8a">① Knowledge Base</text>
+  <text x="380" y="170" font-size="11.5" fill="#1e293b">scan, filter, sort, hide, rename,</text>
+  <text x="380" y="185" font-size="11.5" fill="#1e293b">move, compare, archive / restore</text>
+
+  <rect x="365" y="206" width="230" height="66" rx="10" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="380" y="230" font-size="14" font-weight="600" fill="#4c1d95">② Profession Designer</text>
+  <text x="380" y="250" font-size="11.5" fill="#1e293b">pick skills for a role and save</text>
+  <text x="380" y="265" font-size="11.5" fill="#1e293b">them as agent.config.json</text>
+
+  <rect x="365" y="286" width="230" height="66" rx="10" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="380" y="310" font-size="14" font-weight="600" fill="#14532d">③ Agent Onboarding</text>
+  <text x="380" y="330" font-size="11.5" fill="#1e293b">compare timestamps, then copy</text>
+  <text x="380" y="345" font-size="11.5" fill="#1e293b">or push back with a dialog</text>
+
+  <path d="M480,192 L480,204" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M480,272 L480,284" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Project -->
+  <rect x="686" y="66" width="250" height="300" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="811" y="92" text-anchor="middle" font-size="15" font-weight="600" fill="#14532d">Your project</text>
+  <text x="811" y="110" text-anchor="middle" font-size="12" fill="#166534">where the AI agent works</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12.5" fill="#1e293b">
+    <text x="704" y="144">agent.config.json</text>
+    <text x="704" y="176">.agent/rules/</text>
+    <text x="720" y="196">GUIDE--Getting-Started.md</text>
+    <text x="720" y="216">PROMPT--Code-Review.md</text>
+  </g>
+  <text x="811" y="256" text-anchor="middle" font-size="11.5" fill="#475569">output files drop the version:</text>
+  <text x="811" y="274" text-anchor="middle" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#475569">GUIDE-1-0-Name → GUIDE--Name</text>
+  <text x="811" y="306" text-anchor="middle" font-size="11.5" fill="#475569">a newer version in the library</text>
+  <text x="811" y="322" text-anchor="middle" font-size="11.5" fill="#475569">shows up as "Update available"</text>
+
+  <!-- Arrows -->
+  <path d="M276,159 L362,159" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="319" y="151" text-anchor="middle" font-size="11.5" fill="#334155">scan</text>
+
+  <path d="M597,239 C640,239 650,140 684,140" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="652" y="196" text-anchor="middle" font-size="11.5" fill="#334155">save</text>
+
+  <path d="M597,312 C640,312 650,196 684,196" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <text x="656" y="290" text-anchor="middle" font-size="11.5" fill="#15803d">copy</text>
+
+  <!-- Push-back path -->
+  <path d="M811,368 L811,396 L149,396 L149,368" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="345" y="386" width="270" height="20" fill="#ffffff"/>
+  <text x="480" y="400" text-anchor="middle" font-size="11.5" fill="#b45309">"Local changes": push an edited rule back to the library</text>
+</svg>

@@ -60,3 +60,7 @@ test_*.txt
 *.db
 *.sqlite
 /.agent/
+.doc/EVALUATION_REPORT.md
+
+# Claude Code project instructions (mirrored to the AiPrompts repo)
+/CLAUDE.md

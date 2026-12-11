@@ -1,94 +1,133 @@
 # AIPromptManager
 
-> Teaching-focused Python tool for managing AI prompt libraries
+> Desktop tool for managing an AI prompt library: catalog your prompts, pick the ones a role needs, and copy them into a project's `.agent/rules/` folder.
 
+[![CI](https://github.com/zzt108/AIPromptManager/actions/workflows/ci.yml/badge.svg)](https://github.com/zzt108/AIPromptManager/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-## 📖 Documentation
+## What it does
 
-See [.doc/README-AIPromptManager.md](.doc/README-AIPromptManager.md) for comprehensive documentation including architecture diagrams, use cases, and detailed feature descriptions.
+AIPromptManager is the **tool**. Your prompts live in a separate **data** folder or repository (the prompt library), and you point the tool at it with `--data-dir`. The app has three tabs, one per step:
 
-## 🚀 Quick Start
+1. **Knowledge Base**: scans the library and lists every prompt ("skill") with its type, version and status.
+2. **Profession Designer**: you pick the skills a role needs (for example "backend developer") and save the selection as `agent.config.json`.
+3. **Agent Onboarding**: copies the selected skills into a project's `.agent/rules/` folder, and keeps the copies in sync later.
 
-```bash
-# Clone the repository
+![Overview: the prompt library is scanned, skills are selected into agent.config.json, then copied into the project's .agent/rules folder](.doc/images/overview.svg)
+
+## Quick start
+
+```powershell
 git clone https://github.com/zzt108/AIPromptManager.git
 cd AIPromptManager
 
-# Create and activate virtual environment
 python -m venv .venv
-.venv\Scripts\activate  # Windows
-# source .venv/bin/activate  # Linux/macOS
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -e ".[dev]"
 
-# Install dependencies
-pip install -e .
-
-# Run with sample data
+# Run with the bundled sample library
 python src/main.py
 
-# Or point to your own prompt library
-python src/main.py --data-dir c:\Path\To\YourPrompts
+# Run with your own library
+python src/main.py --data-dir C:\Path\To\YourPrompts
 ```
 
-## ✨ Features
+On Windows, `apmDemo.bat` starts the app with `sample_data/`, and `apm.bat` starts it with `C:\git\aiprompts`. Both set `SEQ_URL` so the logs also go to a local [Seq](https://datalust.co/seq) server; without `SEQ_URL` the app logs to the console only.
 
-- **Knowledge Base** panel with filtering, sorting, and visibility toggles
-- **Profession Designer** for visual skill selection using Available/Selected lists
-- **Agent Onboarding** builder for generating `agent.config.json` files
-- **Intelligent Metadata Extraction** from filename patterns, H1 headings, or YAML frontmatter
-- **Status Indicators** (✓/⚠️/❌) showing file validity and parse status
-- **YAML Support** for `.yaml` and `.yml` skill files
-- **File Sync** with bidirectional change detection and conflict resolution dialogs
-- **Archive/Restore** management for deprecated or unused skills (with structure preservation)
-- **Compare Tool** integration for diffing skill versions (supports P4Merge, KDiff3, WinMerge, VS Code)
-- **Move Files** organization into subfolders via context menu
-- **Context Menu** actions: Quick View, Show in Explorer, Open with Editor, Open with Notepad, Move to Folder
+See [SETUP.md](SETUP.md) for the VS Code setup and tasks.
 
-## 🏗️ Architecture
+## The prompt library
 
-AIPromptManager uses clean architecture with separation of concerns:
+The data folder needs nothing up front: on first start the app creates `.apm/` and an empty `registry.json`. A typical library looks like this ([`sample_data/`](sample_data/) is a working example):
 
-- **Models**: Data structures (Skill, RegistrySchema, AgentConfig)
-- **Repositories**: Data persistence (JSON file operations)
-- **Services**: Business logic (RegistryService, AgentBuilder)
-- **UI**: Tkinter-based desktop interface
+```text
+YourPrompts/
+├── .apm/
+│   ├── registry.json      # catalog of skills (written by the app)
+│   ├── conventions.json   # file naming rules (optional, defaults apply)
+│   └── settings.json      # app settings, e.g. the merge tool
+├── .archive/              # archived skills, same subfolders as before
+└── prompts/               # any folder layout you like
+    ├── GUIDE-1-0-Getting-Started.md
+    ├── PROMPT-1-0-Code-Review.md
+    └── SPACE-1-0-Web-Development.md
+```
 
-See [.doc/architecture.md](.doc/architecture.md) for detailed diagrams.
+A `registry.json` in the library root (the old location) is moved into `.apm/` automatically.
 
-### Repository Separation
+### File naming
 
-![Repository Separation](http://www.plantuml.com/plantuml/png/VOunJyCm48Lt_ufJfZAqtHbGAn0I0wW32q8Cr_YIc3e-w-uYL27-EsuJIf40J-_vVVVqLceeDlJHwIwaZ88zRB7UjS93yjSSMU2j2qPdkQS6XsYtdEm1UuAr18pEvNA6BK6rlji8zzdkCHKlC7jaZXSLl3iextcpjuuJh7EEeKOBd5x6GALUJj98JOlvEAjzua76OeNP3HgUAXkEdWIgFARB2b1XCZ-0HSsf2Uq8ZFgO-zAsHIMeXDgW9ll5gt8wOby_Xos_ROVv_Ee4mMMHwFLlSffLGAqn_GEEymetAAbpYOr0GjiPSFCz2WfxM3_tGI1pIAMw8o57oSFXngsA6lhu2G00)
+Skill files follow the pattern from `conventions.json`, by default `{TYPE}-{VERSION}-{DESCRIPTION}`:
 
-### Application Architecture
+| Part | Example | Notes |
+|---|---|---|
+| `TYPE` | `GUIDE`, `SPACE`, `PROMPT`, `WORKFLOW`, `SKILL`, `DOMAIN` | `_` adds a subtype, e.g. `GUIDE_CC` |
+| `VERSION` | `1-0`, `260120` | semantic (`major-minor`) or date based |
+| `DESCRIPTION` | `Getting-Started` | free text |
 
-![Application Architecture](http://www.plantuml.com/plantuml/png/TLDDRzim3BtxLmW-RHqoODSTXcB33WNQeLZsSHHecR65q690CSwoelzzSg2uYfUU7BxtcFT4KRTHGNG_K1MtFkn0O30xS5leSAr7GYFe5497M0W63knwuG6DoXwhAdUO-kUTkOSZIcsUAcCSGOpc0NpuxKFBXnDep3iJMB5XtfgFHdNx_bikColO-QXoj3i8I4dpFGEFKvr5ZiF6TxFaowai1StUKplpdwUgf2q7gz1OrqFei7tpDk7FrHpwmdBEhOAOC_yGnD7Z8JCRJufYCQIUhFWw_SvqxFbWUz-s6Em8CWLY9eJm2sG-zKOmzfQIRqgJKoft7Q4TVVID9w_75ogog7LC-o4iqnVJcBF329wW8Jmvf0JtwTFmdtD297IAxNLs0Ys6r9v7LIJEvi_56gnHHk-ms8N5MC-2fyML5vUzTZqEKFe3qUnzDL14jJvqWgt7y6fUcysAKGQM0SZ_HQl77Luvq0EtIFyVvsusUrbj6AOLYIePIFzu2Un0-mGyfaz6V3ndJNZ3J1aVKQBdaBjpfk8vtQnMYxUn8CjNSRdHgzMdvMLKXVeglwXD_Q4-kTGtTJ69wXP3kn_e7m00)
+Copies in a project drop the version (`{TYPE}--{DESCRIPTION}`), so `GUIDE-1-0-Getting-Started.md` becomes `GUIDE--Getting-Started.md`. The project never has to change its references when a new version arrives.
 
-## 🛠️ Technology Stack
+When a file name does not match, the app still lists it and tries the first H1 heading or the YAML frontmatter for its metadata.
 
-- **Python 3.10+** with strict type hints
-- **Tkinter** for native cross-platform UI
-- **structlog** for structured logging
-- **pytest** for testing (201 tests, 100% pass rate)
-- **mypy** for strict type checking (0 errors)
+## Features
 
-## 📦 Sample Data
+**Knowledge Base**
 
-The repository includes `sample_data/` with example prompts to demonstrate functionality. This serves as:
+- Real-time filter by name or path, sortable columns
+- Hide / Show skills (hidden skills are greyed out and left out of the Profession Designer)
+- Rename with suggestions, Move to Folder, edit the H1 title
+- Archive / Restore, with the original folder structure kept under `.archive/`
+- Compare two or three selected skills in an external merge tool (P4Merge, KDiff3, WinMerge, VS Code presets)
+- Quick View, Show in Explorer, Open with Editor, Open with Notepad
+- Markdown (`.md`) and YAML (`.yml`, `.yaml`) files
 
-- **Working Demo**: Run the application immediately without setup
-- **Template**: Starting point for creating your own prompt library
+**Profession Designer**
 
-## 🤝 Contributing
+- Available / Selected lists; only enabled (not hidden) skills are offered
+- New, Load and Save of `agent.config.json`
 
-Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+**Agent Onboarding**
 
-## 📄 License
+- Builds `.agent/rules/` in the chosen project folder from an `agent.config.json`
+- Compares timestamps for every file and asks before overwriting:
+  - **Update available**: the library copy is newer, overwrite the project copy
+  - **Local changes**: the project copy is newer, push it back to the library
+- Warns when a newer version of a skill exists in the library
 
-Apache License 2.0 - see [LICENSE](LICENSE) for details.
+### Skill status
 
-## 🔗 Links
+![Skill status: valid, unrecognized and parse_error come from the scan; valid skills can be archived and restored; hiding is a separate flag](.doc/images/skill-lifecycle.svg)
 
-- **Repository**: <https://github.com/zzt108/AIPromptManager>
-- **Issues**: <https://github.com/zzt108/AIPromptManager/issues>
-- **Documentation**: [.doc/README-AIPromptManager.md](.doc/README-AIPromptManager.md)
+## Architecture
+
+Plain layered design, wired by hand in `src/main.py` (constructor injection, no framework). The UI is plain Tkinter.
+
+![Architecture: main.py wires UI, services, repositories and models; services and repositories read and write the data dir](.doc/images/architecture.svg)
+
+More diagrams and history: [.doc/architecture.md](.doc/architecture.md), [.doc/README-AIPromptManager.md](.doc/README-AIPromptManager.md), [.doc/PROJECT_STATUS.md](.doc/PROJECT_STATUS.md).
+
+## Development
+
+```powershell
+pytest tests/ -v        # tests
+mypy --strict src/      # type check (strict, 0 errors expected)
+black src/ tests/       # format
+```
+
+- Python 3.10+, strict type hints, `structlog` for logging, `pytest` for tests.
+- UI tests need a working Tcl/Tk; they skip themselves when Tk cannot start at all.
+- CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `mypy --strict` on Windows with Python 3.10, 3.11 and 3.12.
+- Local git hooks (not versioned): `pre-commit` runs black, `pre-push` runs pytest and mypy.
+
+## Roadmap
+
+Next up is storing **professions** (base roles) and **domains** (a profession plus project-specific skills) under `.apm/` in the library, so a project references one domain file. Details: [.doc/PROJECT_STATUS.md](.doc/PROJECT_STATUS.md). Changes per release: [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
