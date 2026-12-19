@@ -13,7 +13,7 @@ HEADER = (
     "# Rules overview\n"
     "\n"
     "Generated from `tests/features/*.feature`. Do not edit by hand: run "
-    f"`{UPDATE_VARIABLE}=1 pytest tests/bdd/test_meta.py` to rewrite it.\n"
+    f"`$env:{UPDATE_VARIABLE}=1; pytest tests/bdd/test_meta.py` (PowerShell) to rewrite it.\n"
 )
 
 

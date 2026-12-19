@@ -1,6 +1,6 @@
 # Rules overview
 
-Generated from `tests/features/*.feature`. Do not edit by hand: run `UPDATE_RULES_OVERVIEW=1 pytest tests/bdd/test_meta.py` to rewrite it.
+Generated from `tests/features/*.feature`. Do not edit by hand: run `$env:UPDATE_RULES_OVERVIEW=1; pytest tests/bdd/test_meta.py` (PowerShell) to rewrite it.
 
 ## Status
 

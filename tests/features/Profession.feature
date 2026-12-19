@@ -58,6 +58,17 @@ Feature: Profession - a saved skill selection and building it into an agent fold
       When the profession "p.json" is built into "new/nested/output"
       Then the library file "new/nested/output" exists
 
+    Scenario: Build a skill whose file name has no version
+      Given the library file "core/notes.md" containing:
+        """
+        # Notes
+        """
+      And a seeded skill "notes" at "core/notes.md" with status VALID, enabled
+      And a profession file "p.json" listing "notes"
+      When the profession "p.json" is built into "output"
+      Then the build copied 1 and skipped 0
+      And the library file "output/notes.md" exists
+
   Rule: Profession.BuildMissingSkillFails
     Building fails with "Missing skills" when the profession lists an unknown skill.
 

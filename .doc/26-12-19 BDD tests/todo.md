@@ -93,3 +93,12 @@ Baseline for comparison: 170 passed, 0 error, on either interpreter.
   filter commands), Project test-stack line; `CONTRIBUTING.md` / `README.md` test section if they describe the layout;
   `CHANGELOG.md` only if the user asks. Update `.doc/plans-issues.md` (already holds the backlog items from Phase 1b).
   **Verification:** the commands written in the docs are run once and work.
+
+## Review follow-ups (Phase 4)
+
+- [x] **19. F1 coverage gap.** Two scenarios + step `there is no registry file`; partial branches back to 58.
+  **Verification:** `pytest --cov=src --cov-branch` shows 58 partial, 184 passed.
+- [x] **20. F2/F3 CONTRIBUTING.md.** PowerShell overview command, `mypy --strict src/` only.
+- [x] **21. T1 (test-quality).** `Heading` step asserts `lines[3:5] == ["", line]`. **Verification:** H1 moved to the end of the file in `registry_service.py` turns it red (checked, reverted).
+- [x] **22. T2 (test-quality).** `Context.raise_if_failed()` replaces 4 bare `ctx.result` statements.
+- [x] **23. S1 (dry-solid).** Overview header uses the PowerShell command; sample `Status.overview.md` and `rules-overview.md` regenerated. S2 skipped by decision; T3 and S3 accepted.

@@ -43,6 +43,11 @@ class Context:
             raise self._error
         return self._result
 
+    def raise_if_failed(self) -> None:
+        """Re-raise the stored error, if any (for steps that read nothing else)."""
+        if self._error is not None:
+            raise self._error
+
     @property
     def error(self) -> Exception | None:
         return self._error
@@ -119,6 +124,11 @@ def _standard_library(ctx: Context) -> None:
 @given(parsers.parse('the library file "{path}" containing:'))
 def _library_file(ctx: Context, path: str, docstring: str) -> None:
     write_library_file(ctx, path, docstring)
+
+
+@given("there is no registry file")
+def _no_registry_file(ctx: Context, registry: RegistryService) -> None:
+    (ctx.root / "registry.json").unlink()
 
 
 @given(parsers.parse('a registered skill "{path}"'))

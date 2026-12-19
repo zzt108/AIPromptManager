@@ -57,4 +57,5 @@ def _starts_with_frontmatter(ctx: Context, path: str, field: str) -> None:
 )
 def _line_after_frontmatter(ctx: Context, path: str, line: str) -> None:
     lines = _lines(ctx, path)
-    assert line in lines[3:]
+    # the frontmatter is 3 lines; production puts one blank line before the H1
+    assert lines[3:5] == ["", line]

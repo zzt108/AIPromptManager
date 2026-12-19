@@ -57,7 +57,7 @@ Run these checks:
 python -m pytest tests/ -v
 
 # Type check
-python -m mypy --strict src/ tests/
+python -m mypy --strict src/
 
 # Format code
 python -m black src/ tests/
@@ -85,7 +85,7 @@ Follow conventional commits:
 
 ### Testing
 
-- Write tests for all new functionality. Non-UI behaviour is specified as rules in `tests/features/*.feature` (pytest-bdd, steps in `tests/bdd/`); regenerate `.doc/rules-overview.md` with `UPDATE_RULES_OVERVIEW=1 pytest tests/bdd/test_meta.py`
+- Write tests for all new functionality. Non-UI behaviour is specified as rules in `tests/features/*.feature` (pytest-bdd, steps in `tests/bdd/`); regenerate `.doc/rules-overview.md` with `$env:UPDATE_RULES_OVERVIEW=1; pytest tests/bdd/test_meta.py` (PowerShell; remove the variable afterwards)
 - Ensure existing tests still pass
 - Aim for high coverage
 

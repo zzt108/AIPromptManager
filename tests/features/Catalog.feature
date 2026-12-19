@@ -77,6 +77,12 @@ Feature: Catalog - registering and finding skills
       When all skills are listed
       Then the list is empty
 
+    Scenario: List a library that has no registry file yet
+      Given the standard library
+      And there is no registry file
+      When all skills are listed
+      Then the list is empty
+
     Scenario: List skills sorted by name
       Given the standard library
       And a registered skill "core/GUIDE-1-2-General.md"

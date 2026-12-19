@@ -99,13 +99,13 @@ def _profession_lists(ctx: Context, names: str) -> None:
 
 @then(parsers.parse('the profession file "{path}" loads back listing "{names}"'))
 def _loads_back(ctx: Context, path: str, names: str) -> None:
-    ctx.result  # re-raise a failed save
+    ctx.raise_if_failed()
     assert AgentConfig.from_file(ctx.root / path).ingredients == names.split(", ")
 
 
 @then("the operation succeeds")
 def _succeeds(ctx: Context) -> None:
-    ctx.result  # re-raises a stored error
+    ctx.raise_if_failed()
     assert ctx.error is None
 
 

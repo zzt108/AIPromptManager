@@ -1,6 +1,6 @@
 # Rules overview
 
-Generated from `tests/features/*.feature`. Do not edit by hand: run `UPDATE_RULES_OVERVIEW=1 pytest tests/bdd/test_meta.py` to rewrite it.
+Generated from `tests/features/*.feature`. Do not edit by hand: run `$env:UPDATE_RULES_OVERVIEW=1; pytest tests/bdd/test_meta.py` (PowerShell) to rewrite it.
 
 ## Archive
 
@@ -20,7 +20,7 @@ Generated from `tests/features/*.feature`. Do not edit by hand: run `UPDATE_RULE
 | Catalog.DescriptionFallback | tested | 1 | When a file has no H1, its description is the file stem. |
 | Catalog.RemoveSkill | tested | 2 | Removing deletes the entry; removing an unknown name fails with "not found". |
 | Catalog.GetSkill | tested | 2 | Looking up a name returns its entry, or nothing for an unknown name. |
-| Catalog.ListSortedByName | tested | 2 | Listing returns all entries sorted by name; an empty registry lists nothing. |
+| Catalog.ListSortedByName | tested | 3 | Listing returns all entries sorted by name; an empty registry lists nothing. |
 | Catalog.UpdatePath | tested | 3 | A skill's path can be changed to an existing file; an unknown name or a missing file fails. |
 | Catalog.Refresh | tested | 4 | Refresh adds new files from the given folders, removes entries whose file is gone and reports a missing folder as an error. |
 | Catalog.RefreshStatus | tested | 2 | Refresh registers files that do not match the naming pattern as Unrecognized with "Pattern mismatch", matching files as Valid, and neither is an error. |
@@ -90,7 +90,7 @@ Generated from `tests/features/*.feature`. Do not edit by hand: run `UPDATE_RULE
 |---|---|---|---|
 | Profession.ConfigFile | tested | 4 | A profession file lists skill names; it saves and loads back, and a missing or invalid file fails ("Invalid JSON"). |
 | Profession.ReferencesExist | tested | 2 | Every skill a profession lists must exist in the registry ("Invalid ingredient references"). |
-| Profession.BuildCopiesVersionless | tested | 2 | Building copies each selected skill into the output folder, creating it, under its version-less name. |
+| Profession.BuildCopiesVersionless | tested | 3 | Building copies each selected skill into the output folder, creating it, under its version-less name. |
 | Profession.BuildMissingSkillFails | tested | 1 | Building fails with "Missing skills" when the profession lists an unknown skill. |
 | Profession.BuildSkipsUnchanged | tested | 1 | A second build skips files that have not changed. |
 | Profession.NewerVersionWarning | tested | 4 | A profession that uses an older version of a skill gets a warning naming both versions; an up-to-date one gets none. |

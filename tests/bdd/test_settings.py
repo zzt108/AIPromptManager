@@ -55,7 +55,7 @@ def _no_file(ctx: Context) -> None:
 
 @then("a settings file exists")
 def _file_exists(ctx: Context) -> None:
-    ctx.result  # re-raise a failed save
+    ctx.raise_if_failed()
     assert _settings_path(ctx).exists()
 
 
@@ -77,6 +77,6 @@ def _reloaded(ctx: Context, name: str, path: str, two: str, three: str) -> None:
 
 @then(parsers.parse('the setting "{key}" is {value:d}'))
 def _setting(ctx: Context, key: str, value: int) -> None:
-    ctx.result  # re-raise a failed read
+    ctx.raise_if_failed()
     service = SettingsService(str(_settings_path(ctx)))
     assert service.get(key) == value
