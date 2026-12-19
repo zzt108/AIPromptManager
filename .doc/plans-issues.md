@@ -20,3 +20,4 @@
 - **CONTRIBUTING.md check commands** (found 2026-12-19): it lists `mypy --strict src/ tests/`, but only `src/` is
   strict-clean (the hook and CI use `mypy src tests` and `mypy --strict src/`). Align the text.
 - **UI tests not migrated** (decided 2026-12-19): the `tests/test_*.py` Tk tests stay plain pytest; the rule catalog covers non-UI areas only.
+- **Step helpers write files by hand** (found 2026-12-19, BDD tests Phase 6, S2): six steps in `tests/bdd/` (`test_conventions`, `test_persistence`, `test_profession`, `test_registry_file` x2, `test_settings`) call `write_text(..., encoding="utf-8")` themselves; `write_library_file` in `bdd/conftest.py` does the same and creates parent folders. Reuse it.
