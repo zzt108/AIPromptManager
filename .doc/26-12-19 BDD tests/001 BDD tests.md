@@ -25,3 +25,11 @@ with feature files under `tests/features/` as the likely counterpart; choosing i
   `spec.md`. Pre-push hook switches to `.venv\Scripts\python` (instead of installing pytest-bdd in the system Python).
   Old wiring kept (RegistryService without NamingService). Wording changes approved: `Naming.ParseVersioned`
   ("for a path, only the file name counts"), `Meta.FeatureStructure` (unique scenario titles).
+- 2026-12-19 — Phase 3 task 3 spike (pytest-bdd 9.0.1, gherkin-official 43.1.1; spike files deleted):
+  (a) `Scenario Outline` under `Rule:` runs once per Examples row (3 rows → 3 tests): OK, no fallback to `Example:` needed.
+  (b) Two scenarios with the same title in one file: only ONE test is collected (the second silently replaces the
+  first), so duplicate titles hide tests. `Meta.FeatureStructure` (unique scenario titles) is therefore essential.
+  (c) A tag on a `Rule:` becomes a pytest marker on every scenario of that rule (`-m partial` selected all). A tag on a
+  scenario that lost the duplicate-title collision was not seen, so its marker behaviour is unproven by this spike.
+  Housekeeping: `--capture=sys` added to `pytest.ini` (fixes the 23 venv Tk errors); pytest.ini wins over pyproject
+  pytest options (pytest warns about it, harmless).

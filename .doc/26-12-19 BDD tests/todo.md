@@ -5,31 +5,35 @@ Rule IDs and feature files per task refer to `spec.md` §5. Old test file is del
 and every old test is mapped to a scenario (Source column). Each task ends with: pytest (no new failure vs baseline),
 `mypy src tests`, black clean.
 
-Baseline (filled by task 1): tests ___ passed, ___ error; src line cov ___ %, branch cov ___ %.
+Baseline (task 1, 2026-12-19): system `python`: 170 passed, 0 error. `.venv`: 147 passed, 23 errors (all Tk/Tcl
+`tcl_findLibrary`, more than the 1 error CLAUDE.md lists). Cause: pytest fd-level capture breaks Tcl init under the
+venv launcher. Fixed with `--capture=sys` in `pytest.ini` addopts: `.venv` now 170 passed, 0 error. src coverage (identical on both):
+2541 stmts, 1027 missed, 582 branches, 58 partial, combined 57 % (line ≈ 59.6 %).
+Baseline for comparison: 170 passed, 0 error, on either interpreter.
 
 ## Setup
 
-- [ ] **1. Baseline.** Run `pytest --cov=src --cov-branch --cov-report=term-missing` (`pytest-cov` is already in `[dev]`).
+- [x] **1. Baseline.** (deviation: 147+23 errors on `.venv`, 170 green on system python — see Baseline line) Run `pytest --cov=src --cov-branch --cov-report=term-missing` (`pytest-cov` is already in `[dev]`).
   Record pass/error counts and src line/branch totals in the Baseline line above and in `001 BDD tests.md`.
   **Verification:** numbers recorded; matches 169 passed + 1 Tk error (else report the difference).
-- [ ] **2. Dependencies and config.** `pyproject.toml` `[dev]`: `pytest-bdd>=9.0`, `gherkin-official>=29,!=31.*,!=32.*`;
+- [x] **2. Dependencies and config.** (pytest-bdd 9.0.1, gherkin-official 43.1.1 with py.typed, no mypy override needed) `pyproject.toml` `[dev]`: `pytest-bdd>=9.0`, `gherkin-official>=29,!=31.*,!=32.*`;
   mypy `mypy_path = ["src", "tests"]`. `pytest.ini`: `bdd_features_base_dir = tests/features`, `pythonpath = src tests`,
   markers `partial`, `deprecated`, `defect`. Install: `.venv\Scripts\python -m pip install -e ".[dev]"`.
   **Verification:** `pytest --collect-only -q` still collects the old tests; `pip show pytest-bdd gherkin-official` ok;
   check whether `gherkin` ships `py.typed` (if not, add the `[[tool.mypy.overrides]]` for `gherkin.*`).
-- [ ] **3. Spike (throw-away, not committed).** A tiny feature with `Rule:` + `Scenario Outline` + `Examples`, bound by
+- [x] **3. Spike (throw-away, not committed).** A tiny feature with `Rule:` + `Scenario Outline` + `Examples`, bound by
   `scenarios()`; plus two same-titled scenarios in one file; a tag on a `Rule:` and on a scenario.
   **Verification:** records in `001 BDD tests.md`: (a) Scenario Outline under Rule runs once per row, (b) what happens
   with duplicate titles, (c) whether a Rule tag becomes a marker. If (a) fails: use `Example:` per case (update
   `spec.md` §4 with the user's OK).
-- [ ] **4. Test foundation `tests/bdd/conftest.py`.** Context dataclass (repo root, service, last result, last error,
+- [x] **4. Test foundation `tests/bdd/conftest.py`.** (done: Context, ctx fixture, failure step; cell converters and the shared library/skill steps move to the first task that uses them, to avoid dead code — task 6 for converters, task 9 for the library steps) Context dataclass (repo root, service, last result, last error,
   `attempt()`, `result` re-raising), cell converters (int, bool, status enum, path, `(null)`, `(empty)`), shared steps
   (`the standard library`, `a registered skill ...`, `the operation fails with <ErrorType> mentioning "<text>"`).
   **Verification:** used and proven by task 6 (no dead code); mypy clean.
 
 ## Catalog and Meta
 
-- [ ] **5. Catalog.** `tests/catalog/__init__.py`, `feature_catalog.py` (parse via gherkin, `RuleEntry`, status
+- [x] **5. Catalog.** `tests/catalog/__init__.py`, `feature_catalog.py` (parse via gherkin, `RuleEntry`, status
   derivation, repo-root constant), `overview_renderer.py`, `tests/catalog/samples/*.feature` (good and bad samples).
   **Verification:** `Meta.*` rules: `Meta.feature` + `tests/bdd/test_meta.py` with the examples of §5 (samples drive the
   failing cases; real files drive the passing ones); `UPDATE_RULES_OVERVIEW=1 pytest tests/bdd/test_meta.py` writes
