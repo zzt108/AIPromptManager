@@ -27,6 +27,8 @@ dependencies = [
 dev = [
     "black>=24.1.0",
     "pytest-cov>=4.1.0",
+    "pytest-bdd>=9.0",
+    "gherkin-official>=29,!=31.*,!=32.*",
     "requests>=2.28.0",
     "types-requests>=2.28.0",
 ]
@@ -52,7 +54,7 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
-mypy_path = "src"
+mypy_path = ["src", "tests"]
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
