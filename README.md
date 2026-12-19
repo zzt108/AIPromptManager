@@ -116,6 +116,7 @@ black src/ tests/       # format
 ```
 
 - Python 3.10+, strict type hints, `structlog` for logging, `pytest` for tests.
+- Rules and their examples live in `tests/features/*.feature` (pytest-bdd); the generated overview is [.doc/rules-overview.md](.doc/rules-overview.md). Run one area: `pytest tests/bdd/test_naming.py`.
 - UI tests need a working Tcl/Tk; they skip themselves when Tk cannot start at all.
 - CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `mypy --strict` on Windows with Python 3.10, 3.11 and 3.12.
 - Local git hooks (not versioned): `pre-commit` runs black, `pre-push` runs pytest and mypy.

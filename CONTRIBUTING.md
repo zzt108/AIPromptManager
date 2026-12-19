@@ -85,7 +85,7 @@ Follow conventional commits:
 
 ### Testing
 
-- Write tests for all new functionality
+- Write tests for all new functionality. Non-UI behaviour is specified as rules in `tests/features/*.feature` (pytest-bdd, steps in `tests/bdd/`); regenerate `.doc/rules-overview.md` with `UPDATE_RULES_OVERVIEW=1 pytest tests/bdd/test_meta.py`
 - Ensure existing tests still pass
 - Aim for high coverage
 
