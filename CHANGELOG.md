@@ -5,6 +5,16 @@ All notable changes to AIPromptManager will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Documentation
+
+- **User Guide** - `USER_GUIDE.md` explains the three tabs and typical workflows; linked from the README
+
+### Technical
+
+- **BDD tests** - Non-UI tests migrated to pytest-bdd feature files with a rule catalog and a generated `.doc/rules-overview.md` (no production code changed)
+
 ## [1.2.0] - 2026-01-21
 
 ### Features

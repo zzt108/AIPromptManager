@@ -14,6 +14,8 @@ AIPromptManager is the **tool**. Your prompts live in a separate **data** folder
 2. **Profession Designer**: you pick the skills a role needs (for example "backend developer") and save the selection as `agent.config.json`.
 3. **Agent Onboarding**: copies the selected skills into a project's `.agent/rules/` folder, and keeps the copies in sync later.
 
+A note on terms: a **skill** here is simply one prompt file. The project used the word before it became mainstream, and it is simpler than the common meaning today (a packaged capability an AI tool loads on demand). See the [User Guide](USER_GUIDE.md#1-the-idea-in-one-minute).
+
 ![Overview: the prompt library is scanned, skills are selected into agent.config.json, then copied into the project's .agent/rules folder](.doc/images/overview.svg)
 
 ## Quick start
@@ -36,6 +38,8 @@ python src/main.py --data-dir C:\Path\To\YourPrompts
 On Windows, `apmDemo.bat` starts the app with `sample_data/`, and `apm.bat` starts it with `C:\git\aiprompts`. Both set `SEQ_URL` so the logs also go to a local [Seq](https://datalust.co/seq) server; without `SEQ_URL` the app logs to the console only.
 
 See [SETUP.md](SETUP.md) for the VS Code setup and tasks.
+
+New to the app? The [User Guide](USER_GUIDE.md) walks through the three tabs and the typical workflows.
 
 ## The prompt library
 
